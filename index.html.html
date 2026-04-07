@@ -1,0 +1,284 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .page { padding: 1.5rem 0; max-width: 860px; font-family: var(--font-sans); color: var(--color-text-primary); }
+  .org-header { display: flex; align-items: center; gap: 14px; margin-bottom: 1.5rem; }
+  .org-avatar { width: 52px; height: 52px; border-radius: 50%; background: #EEEDFE; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 16px; color: #3C3489; flex-shrink: 0; }
+  .org-name { font-size: 22px; font-weight: 500; }
+  .org-sub { font-size: 14px; color: var(--color-text-secondary); }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin: 1.5rem 0 0.75rem; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .card-title { font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+  .badge-green { background: #EAF3DE; color: #3B6D11; }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+  .badge-red { background: #FCEBEB; color: #A32D2D; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .field { flex: 1; min-width: 160px; }
+  .field label { font-size: 12px; color: var(--color-text-secondary); display: block; margin-bottom: 3px; }
+  .field .val { font-size: 13px; }
+  .cred-box { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; margin-top: 8px; font-size: 13px; }
+  .cred-row { display: flex; align-items: center; padding: 3px 0; gap: 6px; }
+  .cred-label { color: var(--color-text-secondary); min-width: 80px; flex-shrink: 0; }
+  .cred-val { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-primary); word-break: break-all; flex: 1; }
+  .copy-btn { font-size: 11px; padding: 2px 8px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: transparent; color: var(--color-text-secondary); cursor: pointer; flex-shrink: 0; }
+  .copy-btn:hover { background: var(--color-background-secondary); }
+  .step-list { margin-top: 8px; }
+  .step { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .step:last-child { border-bottom: none; }
+  .step-num { width: 22px; height: 22px; border-radius: 50%; background: #EEEDFE; color: #3C3489; font-size: 12px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-text { font-size: 13px; padding-top: 2px; }
+  .login-btn { display: inline-block; margin-top: 10px; padding: 7px 16px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); font-size: 13px; font-weight: 500; color: #185FA5; text-decoration: none; background: var(--color-background-secondary); }
+  .login-btn:hover { background: var(--color-background-tertiary); }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1rem 0; }
+  .billing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 8px; }
+  .billing-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; text-decoration: none; display: block; }
+  .billing-card:hover { border: 0.5px solid var(--color-border-secondary); }
+  .billing-amount { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .billing-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .billing-when { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+  .billing-link { font-size: 11px; color: #185FA5; margin-top: 4px; }
+  .total-card { border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .total-purple { background: #EEEDFE; }
+  .total-teal { background: #E1F5EE; }
+  .total-green { background: #EAF3DE; }
+  .total-label { font-size: 14px; font-weight: 500; }
+  .total-purple .total-label { color: #3C3489; }
+  .total-teal .total-label { color: #085041; }
+  .total-green .total-label { color: #27500A; }
+  .total-breakdown { font-size: 12px; margin-top: 2px; }
+  .total-purple .total-breakdown { color: #534AB7; }
+  .total-teal .total-breakdown { color: #0F6E56; }
+  .total-green .total-breakdown { color: #3B6D11; }
+  .total-amount { font-size: 28px; font-weight: 500; }
+  .total-purple .total-amount { color: #26215C; }
+  .total-teal .total-amount { color: #04342C; }
+  .total-green .total-amount { color: #173404; }
+  .todo-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .todo-row:last-child { border-bottom: none; }
+  .todo-text { font-size: 13px; }
+  .deliverable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 10px; }
+  .deliverable-item { display: flex; align-items: center; gap: 8px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; }
+  .check { width: 18px; height: 18px; border-radius: 50%; background: #EAF3DE; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; color: #3B6D11; font-weight: 700; }
+  .deliverable-text { font-size: 13px; }
+
+  /* Savings comparison */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .compare-col { border-radius: var(--border-radius-md); overflow: hidden; }
+  .compare-header { padding: 10px 14px; font-size: 13px; font-weight: 500; }
+  .compare-header.before { background: #FCEBEB; color: #A32D2D; }
+  .compare-header.after { background: #EAF3DE; color: #27500A; }
+  .compare-row { display: flex; justify-content: space-between; padding: 7px 14px; font-size: 13px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row.total-row { font-weight: 500; background: var(--color-background-secondary); }
+  .compare-label { color: var(--color-text-secondary); }
+  .compare-val { font-weight: 500; color: var(--color-text-primary); }
+  .strikethrough { text-decoration: line-through; color: var(--color-text-tertiary); }
+  .savings-banner { background: #EAF3DE; border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; margin-top: 10px; flex-wrap: wrap; gap: 8px; }
+  .savings-label { font-size: 14px; font-weight: 500; color: #27500A; }
+  .savings-sub { font-size: 12px; color: #3B6D11; margin-top: 2px; }
+  .savings-amount { font-size: 32px; font-weight: 500; color: #173404; }
+  .google-note { font-size: 12px; color: var(--color-text-secondary); margin-top: 8px; }
+</style>
+
+<div class="page">
+  <div class="org-header">
+    <div class="org-avatar">RA</div>
+    <div>
+      <div class="org-name">Radical Arts Academy of Denver</div>
+      <div class="org-sub">radicalartsacademy.org — Client Reference Document</div>
+    </div>
+  </div>
+
+  <!-- Savings Comparison -->
+  <div class="section-title">Cost comparison — before vs. after</div>
+  <div class="compare-grid">
+    <div class="compare-col" style="border: 0.5px solid var(--color-border-tertiary);">
+      <div class="compare-header before">Before — Squarespace</div>
+      <div style="background: var(--color-background-primary);">
+        <div class="compare-row"><span class="compare-label">Squarespace hosting</span><span class="compare-val strikethrough">$540/yr</span></div>
+        <div class="compare-row"><span class="compare-label">Domains (3 × $15)</span><span class="compare-val strikethrough">$45/yr</span></div>
+        <div class="compare-row"><span class="compare-label">G Suite via Squarespace</span><span class="compare-val strikethrough">$804/yr</span></div>
+        <div class="compare-row total-row"><span class="compare-label">Total</span><span class="compare-val">$1,389/yr</span></div>
+      </div>
+    </div>
+    <div class="compare-col" style="border: 0.5px solid var(--color-border-tertiary);">
+      <div class="compare-header after">After — New setup</div>
+      <div style="background: var(--color-background-primary);">
+        <div class="compare-row"><span class="compare-label">Squarespace domain (.org)</span><span class="compare-val">$15/yr</span></div>
+        <div class="compare-row"><span class="compare-label">Elementor Pro – Advanced Solo</span><span class="compare-val">$84/yr</span></div>
+        <div class="compare-row"><span class="compare-label">Web hosting</span><span class="compare-val">$240/yr</span></div>
+        <div class="compare-row"><span class="compare-label">Google Workspace</span><span class="compare-val">$288/yr</span></div>
+        <div class="compare-row total-row"><span class="compare-label">Total</span><span class="compare-val">$627/yr</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="savings-banner">
+    <div>
+      <div class="savings-label">Annual savings</div>
+      <div class="savings-sub">$1,389/yr → $627/yr · came in lower than originally quoted</div>
+    </div>
+    <div class="savings-amount">$762/yr</div>
+  </div>
+
+  <!-- Branding -->
+  <div class="section-title">Branding & Deliverables</div>
+  <div class="card">
+    <div class="card-title">Completed deliverables <span class="badge badge-green">Done</span></div>
+    <div class="deliverable-grid">
+      <div class="deliverable-item"><div class="check">✓</div><div class="deliverable-text">Logo redesign</div></div>
+      <div class="deliverable-item"><div class="check">✓</div><div class="deliverable-text">Company color palette</div></div>
+      <div class="deliverable-item"><div class="check">✓</div><div class="deliverable-text">Brand packet</div></div>
+      <div class="deliverable-item"><div class="check">✓</div><div class="deliverable-text">Brochure / pamphlet design</div></div>
+      <div class="deliverable-item"><div class="check">✓</div><div class="deliverable-text">Website build</div></div>
+      <div class="deliverable-item"><div class="check">✓</div><div class="deliverable-text">Login credential handoff</div></div>
+    </div>
+  </div>
+
+  <!-- Domain -->
+  <div class="section-title">Domain — Squarespace</div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div class="card-title">radicalartsacademy.org <span class="badge badge-green">Active</span></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Renews</label><div class="val">November 18, 2026</div></div>
+      <div class="field"><label>Cost</label><div class="val">$15 / year</div></div>
+      <div class="field"><label>Auto-renew</label><div class="val">On</div></div>
+      <div class="field"><label>Registrant</label><div class="val">Yuzo Nieto</div></div>
+    </div>
+    <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">3105 N. Elizabeth St, Denver CO 80205 · yak.raad@gmail.com</div>
+    <div style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 4px;">Note: Registrant can be updated to raad@radicalartsacademy.org if preferred.</div>
+    <hr class="divider">
+    <div style="font-size: 13px; font-weight: 500; margin-bottom: 6px;">Login steps</div>
+    <div class="step-list">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Click the login button below</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Click "Continue with Google"</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Choose "RAAD Main Email" — raad@radicalartsacademy.org</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">You'll land on the Domains dashboard showing radicalartsacademy.org</div></div>
+    </div>
+    <a class="login-btn" href="https://login.squarespace.com">→ Log in to Squarespace</a>
+  </div>
+
+  <!-- WordPress -->
+  <div class="section-title">Website Backend — WordPress</div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom: 8px;">WordPress Admin</div>
+    <div class="cred-box">
+      <div class="cred-row">
+        <span class="cred-label">URL</span>
+        <span class="cred-val">radicalartsacademy.com/wp-admin</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('https://radicalartsacademy.com/wp-admin')">copy</button>
+      </div>
+      <div class="cred-row">
+        <span class="cred-label">Username</span>
+        <span class="cred-val">enlightofme</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('enlightofme')">copy</button>
+      </div>
+      <div class="cred-row">
+        <span class="cred-label">Password</span>
+        <span class="cred-val" id="pw-display">••••••••••••••••</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('Devotedraad389601!')">copy</button>
+        <button class="copy-btn" onclick="togglePw()">show</button>
+      </div>
+    </div>
+    <a class="login-btn" href="https://radicalartsacademy.com/wp-admin">→ Log in to WordPress</a>
+  </div>
+
+  <!-- Elementor -->
+  <div class="section-title">Elementor Pro — Premium Page Builder</div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div class="card-title">Elementor Pro – Advanced Solo (1 website) <span class="badge badge-purple">Action needed</span></div>
+    </div>
+    <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 8px;">Account already created under raad@radicalartsacademy.org. Activate the <strong>Advanced Solo</strong> plan with your own payment card. You can wait until December when hosting renews.</div>
+    <div class="step-list">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Click the login button below and choose "Continue with Google"</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Select "RAAD Main Email" — raad@radicalartsacademy.org</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">From the dashboard, go to Subscriptions</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Select <strong>Elementor Pro – Advanced Solo</strong> (1 website) and proceed to payment</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">Enter billing address and complete payment — $84/year ($7/mo billed annually)</div></div>
+    </div>
+    <a class="login-btn" href="https://my.elementor.com/login">→ Log in to Elementor</a>
+  </div>
+
+  <!-- Hosting -->
+  <div class="section-title">Web Hosting — Enlightofme / CyberPanel</div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div class="card-title">Annual Web Hosting Plan for radicalartsacademy.org <span class="badge badge-green">Active</span></div>
+    </div>
+    <div class="cred-box">
+      <div class="cred-row"><span class="cred-label">Provider</span><span class="cred-val">Enlightofme (CyberPanel)</span></div>
+      <div class="cred-row"><span class="cred-label">Customer</span><span class="cred-val">Yuzo Nieto</span></div>
+      <div class="cred-row"><span class="cred-label">Next invoice</span><span class="cred-val">$240.00 on Dec 19, 2026</span></div>
+    </div>
+    <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">Recurring Stripe charges have been removed. Use the link below to update your payment method or cancel.</div>
+    <a class="login-btn" href="https://billing.stripe.com/p/subscription/update_payment_method_link/CBcQARoXChVhY2N0XzFNSTA0Z0ZkMk5WQUpxNm4o-r3SzgYyBn6JHlD-qTo61qZrudDKD3XZI82MfrBSpYxlwo6e07CqKKvLY9ICWkORBJ8QLGPNbNCuRoQmFm9FoTkW1dXZ1H5UeA">→ Manage hosting billing</a>
+  </div>
+
+  <!-- Website Billing -->
+  <div class="section-title">Website & infrastructure costs</div>
+  <div class="billing-grid">
+    <a class="billing-card" href="https://login.squarespace.com">
+      <div class="billing-amount">$15</div>
+      <div class="billing-label">Squarespace domain</div>
+      <div class="billing-when">Due Nov 18 · yearly</div>
+      <div class="billing-link">login.squarespace.com ↗</div>
+    </a>
+    <a class="billing-card" href="https://my.elementor.com/login">
+      <div class="billing-amount">$84</div>
+      <div class="billing-label">Elementor Pro – Advanced Solo</div>
+      <div class="billing-when">Due Dec · $7/mo billed annually</div>
+      <div class="billing-link">my.elementor.com ↗</div>
+    </a>
+    <a class="billing-card" href="https://billing.stripe.com/p/subscription/update_payment_method_link/CBcQARoXChVhY2N0XzFNSTA0Z0ZkMk5WQUpxNm4o-r3SzgYyBn6JHlD-qTo61qZrudDKD3XZI82MfrBSpYxlwo6e07CqKKvLY9ICWkORBJ8QLGPNbNCuRoQmFm9FoTkW1dXZ1H5UeA">
+      <div class="billing-amount">$240</div>
+      <div class="billing-label">Annual Web Hosting Plan</div>
+      <div class="billing-when">Due Dec 19 · yearly</div>
+      <div class="billing-link">Manage billing ↗</div>
+    </a>
+  </div>
+  <div class="total-card total-purple">
+    <div>
+      <div class="total-label">Website & infrastructure total</div>
+      <div class="total-breakdown">$15 domain + $84 Elementor + $240 hosting</div>
+    </div>
+    <div class="total-amount">$339 / yr</div>
+  </div>
+
+  <!-- Google Workspace -->
+  <div class="section-title">Google Workspace — Email & Productivity</div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom: 8px;">G Suite — raad@radicalartsacademy.org <span class="badge badge-green">Active</span></div>
+    <div style="font-size: 13px; color: var(--color-text-secondary);">Billed directly through Google every month. Managed independently from website hosting.</div>
+    <a class="billing-card" href="https://gmail.com" style="margin-top: 10px;">
+      <div class="billing-amount">$24 / mo</div>
+      <div class="billing-label">Google Workspace</div>
+      <div class="billing-when">$288 / year · billed monthly</div>
+      <div class="billing-link">gmail.com ↗</div>
+    </a>
+  </div>
+  <div class="total-card total-teal">
+    <div>
+      <div class="total-label">Google Workspace total</div>
+      <div class="total-breakdown">$24/mo × 12 months</div>
+    </div>
+    <div class="total-amount">$288 / yr</div>
+  </div>
+
+  <!-- Open Items -->
+  <div class="section-title">Open items</div>
+  <div class="card">
+    <div class="todo-row"><div style="font-size:14px;flex-shrink:0;">◻</div><div class="todo-text">Consider updating Squarespace registrant to raad@radicalartsacademy.org</div></div>
+    <div class="todo-row"><div style="font-size:14px;flex-shrink:0;">◻</div><div class="todo-text">Activate Elementor Pro – Advanced Solo with RAAD card (can wait until December)</div></div>
+    <div class="todo-row"><div style="font-size:14px;flex-shrink:0;">◻</div><div class="todo-text">Update hosting payment method before Dec 19, 2026</div></div>
+  </div>
+</div>
+
+<script>
+function togglePw() {
+  const el = document.getElementById('pw-display');
+  el.textContent = el.textContent.includes('•') ? 'Devotedraad389601!' : '••••••••••••••••';
+}
+</script>
